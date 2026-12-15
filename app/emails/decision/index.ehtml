@@ -38,7 +38,7 @@ import { EmailRequest, RequestSummary } from "#app/emails/needs-approval";
       <p><a class="action" href={`/requests/${request.id}`}>View the request</a></p>
 
       <div class="email-footer">
-        <p>Spendwick purchase approvals</p>
+        <p>Purchase approvals</p>
       </div>
     </div>
   </body>

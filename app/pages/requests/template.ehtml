@@ -99,7 +99,7 @@ function scopeLine(user: CurrentUser): string {
   },
 ) oninit={() => changes.on("notify", () => onChange(view))}>
   <head>
-    <title>Requests · Spendwick</title>
+    <title>Requests · Purchase Approvals</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

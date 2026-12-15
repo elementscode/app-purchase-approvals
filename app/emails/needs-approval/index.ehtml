@@ -50,7 +50,7 @@ export interface EmailRequest {
       <p><a class="action" href={`/requests/${request.id}`}>Review the request</a></p>
 
       <div class="email-footer">
-        <p>Spendwick purchase approvals</p>
+        <p>Purchase approvals</p>
       </div>
     </div>
   </body>

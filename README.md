@@ -1,89 +1,33 @@
-![Purchase requests with budget approvals, built by Claude Code on Elements: a submitted request with its details, history, an approval chain waiting on finance, and a Sales budget panel warning that approval would go $610 over the quarter.](https://elements.dev/demos/01a113f7-bd6b-7e16-aa64-f1a0e4a2e7b9/poster?v=584ef3e9d46c)
+![Purchase Approvals: Finance's list of every request, with the requests waiting on finance above it and a tab for each status.](.github/purchase-approvals.png)
 
-# Build your own purchase approval app
+# Purchase Approvals
 
-This repo is a finished purchase approval app, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
+An open source purchase approval app for a company, with requests that carry a quote, approvals by department heads and finance, quarterly department budgets and a spend view for finance. Use the purchase approval app as it is, or ask an AI agent such as Claude Code for each change your company needs.
 
-Purchase requests with attached quotes, department head and finance approvals, live quarterly budgets that warn before overspending, decision emails and a finance spend view. The [demo page](https://elements.dev/demos/01a113f7-bd6b-7e16-aa64-f1a0e4a2e7b9) has the prompt that built this app. The source is MIT licensed.
+**[Run the purchase approval app on your machine](https://elements.dev/apps/purchase-approvals)**
 
-## Run it on your machine
+The app's code is open source and MIT licensed. You pay for the Elements tooling, and a free trial gets you started. Need help? Write to hello@elements.dev.
 
-Use a terminal or VS Code. Both end with your own copy of this app running.
+## Features
 
-### Terminal
+- **Purchase requests.** An employee saves a draft, attaches a quote and submits the request with its vendor, category, amount and reason.
+- **Approval chain.** A request of $1,000 or less needs the department head. A larger request needs the department head and then finance.
+- **Decisions and comments.** An approver approves or rejects a request with a comment. Rejecting requires a comment.
+- **Department budgets.** Each request page shows its department's quarterly budget and warns when approving the pending requests would go over it.
+- **Finance view.** Finance sees spend by department and by category, searches every request and exports the requests as a CSV file.
+- **Decision emails.** The next approver gets an email when a request needs approval, and the requester gets an email on each decision.
 
-Paste this into a terminal. It installs Elements, creates your copy of this app and starts it.
+## Elements
 
-macOS and Linux:
+You continue building the purchase approval app with your own AI agent and the Elements tooling.
 
-```bash
-curl -fsSL "https://elements.dev/install?create=spendwick&scaffold=demo-spendwick" | sh
-```
+Elements is a build server, full stack framework, Postgres database and deployment, engineered as one system. This purchase approval app is built with these parts of Elements:
 
-Windows, in PowerShell:
+- **Channels.** Each change to a request reaches every open list, request page, budget and finance total, so a decision shows on the requester's screen.
+- **Sign-in and sessions.** Employee, department head and finance accounts decide which requests each person sees and which pages open.
+- **Jobs.** A background job sends each needs-approval email and decision email.
+- **Email.** The needs-approval email and the decision email.
+- **RPC functions.** The browser calls server functions directly, such as the function that saves a request with its quote file.
+- **Migrations.** SQL files define the tables and the sample requests, and the build applies each file.
 
-```powershell
-irm "https://elements.dev/install.ps1?create=spendwick&scaffold=demo-spendwick" | iex
-```
-
-If Elements is already installed:
-
-```bash
-elements create spendwick -scaffold=elementscode/demo-spendwick
-cd spendwick
-elements start
-```
-
-### VS Code
-
-**1. Install Elements.** In VS Code, choose Terminal › New Terminal from the menu, paste the command for your system and press Enter.
-
-macOS and Linux:
-
-```bash
-curl -fsSL https://elements.dev/install | sh
-```
-
-Windows:
-
-```powershell
-irm https://elements.dev/install.ps1 | iex
-```
-
-**2. Create your copy of this app.** Still in VS Code, open the command palette (Shift+Command+P on a Mac, Ctrl+Shift+P on Windows and Linux), type `new app`, select **Elements: New App** and press Enter. Paste this into the name box and press Enter:
-
-```text
-spendwick -scaffold=elementscode/demo-spendwick
-```
-
-Your copy of this app opens in VS Code with a terminal and Claude Code on the left.
-
-**3. Start your app.** Paste this into that VS Code terminal and press Enter:
-
-```bash
-elements start
-```
-
-Your app opens in VS Code's browser.
-
-The [getting started guide](https://elements.dev/start) shows each step with screenshots. Need help? Write to hello@elements.dev.
-
-## How it's built
-
-Spendwick needed three kinds of accounts, an approval chain that routes each request by department and amount, quarterly budgets and statuses that update on every open screen, emails on each step, and a CSV export for finance. Each of those is a part of Elements, so the agent spent its 19 minutes on the approvals app itself.
-
-- **Live statuses and budgets.** Every change to a request notifies a channel. Each open page listens and re-reads its own slice through an `@rpc`, so an approval shows up at once on the requester's list, the head's budget and the finance totals.
-
-- **Approvals in one transaction.** Approving or rejecting records the decision and comment, moves the request to its next step, adds the history entry and schedules the emails in one transaction, so the chain, the history and the status always agree.
-
-- **Emails as background jobs.** A job sends the next approver a "needs your approval" email and the requester an email on each decision, from two email templates. It is scheduled inside the change's transaction, so it runs once the change commits.
-
-- **Attached quotes.** The request form sends the quote to an `@rpc` as a `File`, which checks its type and size and stores it with the request, and a route serves it back to the people who can see that request.
-
-- **Sessions and roles.** One guard reads the signed-in user's role and department, so employees see their own requests, heads see their department's, and only finance reaches the finance view, the departments page and the CSV export route.
-
-- **Data from SQL files.** Migrations define the schema and seed finance, four departments with heads and budgets, eight employees and twenty requests walked through the app's own steps. The project server applied each one as soon as it was saved.
-
-## Why Elements
-
-Elements is an integrated full-stack app framework and a project server. The project server checks the agent's work as it builds: it type-checks the server and browser code, analyzes the program, applies migrations and runs the tests, then reports the results to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.
+The build server checks the agent's work as the agent builds: it type checks the server and browser code, applies migrations and reports each error to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.

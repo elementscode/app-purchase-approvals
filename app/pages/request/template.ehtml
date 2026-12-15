@@ -194,7 +194,7 @@ function stepState(a: Approval): string {
   },
 ) oninit={() => changes.on("notify", () => onChange(view))}>
   <head>
-    <title>{requestNumber(view.detail.number)} {view.detail.item} · Spendwick</title>
+    <title>{requestNumber(view.detail.number)} {view.detail.item} · Purchase Approvals</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

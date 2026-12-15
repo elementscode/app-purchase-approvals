@@ -1,0 +1,63 @@
+{
+  "base": "http://localhost:4149",
+  "out": "/Users/cmather/elements/projects/demos/_shots/purchase-approvals",
+  "debugPort": 9449,
+  "steps": [
+    {
+      "goto": "/signin"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "type": "input[name=email]",
+      "text": "fiona@spendwick.example"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "spendwick"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "goto": "/requests"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "requests"
+    },
+    {
+      "goto": "/requests/01a2778c-76a8-7bb9-a50f-c3f37c83f37a"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "request"
+    },
+    {
+      "goto": "/finance"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "finance"
+    },
+    {
+      "goto": "/requests/01a2778c-76a6-7020-b868-9b71703835d3"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "history"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "app": "spendwick",
+  "slug": "purchase-approvals",
+  "name": "Purchase Approvals",
+  "kind": "purchase approval app",
+  "lede": "An open source purchase approval app for a company, with requests that carry a quote, approvals by department heads and finance, quarterly department budgets and a spend view for finance. You customize the purchase approval app with your AI agent as your company's needs change.",
+  "features": [
+    {
+      "title": "Purchase requests",
+      "text": "An employee saves a draft, attaches a quote and submits the request with its vendor, category, amount and reason."
+    },
+    {
+      "title": "Approval chain",
+      "text": "A request of $1,000 or less needs the department head. A larger request needs the department head and then finance."
+    },
+    {
+      "title": "Decisions and comments",
+      "text": "An approver approves or rejects a request with a comment. Rejecting requires a comment."
+    },
+    {
+      "title": "Department budgets",
+      "text": "Each request page shows its department's quarterly budget and warns when approving the pending requests would go over it."
+    },
+    {
+      "title": "Finance view",
+      "text": "Finance sees spend by department and by category, searches every request and exports the requests as a CSV file."
+    },
+    {
+      "title": "Decision emails",
+      "text": "The next approver gets an email when a request needs approval, and the requester gets an email on each decision."
+    }
+  ],
+  "shots": [
+    {
+      "key": "requests",
+      "label": "Requests",
+      "text": "Finance's list of every request, with the requests waiting on finance above it and a tab for each status."
+    },
+    {
+      "key": "request",
+      "label": "Request",
+      "text": "A request waiting on finance, with the decision form, the approval chain and the department's budget."
+    },
+    {
+      "key": "finance",
+      "label": "Finance",
+      "text": "Quarterly budget totals, spend by department and by category, and a searchable table of requests."
+    },
+    {
+      "key": "history",
+      "label": "Ordered request",
+      "text": "An approved request with both approvals and comments, the budget warning and the form that confirms delivery."
+    }
+  ],
+  "requests": [
+    "Add a purchase order number to each request, and show it in the CSV export.",
+    "Let a department head set an approval limit for each employee, so small requests skip the head.",
+    "Post a message to our Slack channel when a request waits on finance for more than two days."
+  ],
+  "parts": [
+    {
+      "title": "Channels",
+      "text": "Each change to a request reaches every open list, request page, budget and finance total, so a decision shows on the requester's screen."
+    },
+    {
+      "title": "Sign-in and sessions",
+      "text": "Employee, department head and finance accounts decide which requests each person sees and which pages open."
+    },
+    {
+      "title": "Jobs",
+      "text": "A background job sends each needs-approval email and decision email."
+    },
+    {
+      "title": "Email",
+      "text": "The needs-approval email and the decision email."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly, such as the function that saves a request with its quote file."
+    },
+    {
+      "title": "Migrations",
+      "text": "SQL files define the tables and the sample requests, and the build applies each file."
+    }
+  ]
+}

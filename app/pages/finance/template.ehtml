@@ -207,7 +207,7 @@ function budgetNote(row: DepartmentBar): string {
   private release: () => void = () => {},
 ) oninit={() => changes.on("notify", () => onChange(view))}>
   <head>
-    <title>Finance · Spendwick</title>
+    <title>Finance · Purchase Approvals</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

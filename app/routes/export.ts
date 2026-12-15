@@ -11,7 +11,7 @@ export default function exportCsv(req: Request, res: Response) {
   let stamp = new Date().toISOString().slice(0, 10);
 
   res.setHeader("Content-Type", "text/csv; charset=utf-8");
-  res.setHeader("Content-Disposition", `attachment; filename="spendwick-requests-${stamp}.csv"`);
+  res.setHeader("Content-Disposition", `attachment; filename="purchase-approvals-requests-${stamp}.csv"`);
 
   return Buffer.from(toCsv(rows), "utf8");
 }

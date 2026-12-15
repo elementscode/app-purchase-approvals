@@ -113,7 +113,7 @@ function onSave(view: View, editor: Editor) {
   },
 ) oninit={() => changes.on("notify", () => onChange(view))}>
   <head>
-    <title>Departments · Spendwick</title>
+    <title>Departments · Purchase Approvals</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>
