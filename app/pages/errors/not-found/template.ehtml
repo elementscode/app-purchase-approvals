@@ -1,5 +1,5 @@
 import "./style.css";
-import { Button } from "@elements/ui/button";
+import { ButtonLink } from "@elements/ui/button";
 
 <html lang="en" class="page-errors-not-found">
   <body class="error-page center">
@@ -8,8 +8,8 @@ import { Button } from "@elements/ui/button";
       <h1>Page not found.</h1>
       <p>The page you're looking for doesn't exist or has moved.</p>
       <nav class="cluster error-actions">
-        <Button href="/" variant="primary">Go home</Button>
-        <Button href="javascript:history.back()" variant="ghost">Go back</Button>
+        <ButtonLink href="/" variant="primary">Go home</ButtonLink>
+        <ButtonLink href="javascript:history.back()" variant="ghost">Go back</ButtonLink>
       </nav>
     </main>
   </body>

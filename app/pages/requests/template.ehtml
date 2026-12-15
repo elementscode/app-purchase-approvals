@@ -1,6 +1,6 @@
 import "./style.css";
 import { Badge } from "@elements/ui/badge";
-import { Button } from "@elements/ui/button";
+import { ButtonLink } from "@elements/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@elements/ui/card";
 import { Empty, EmptyDescription } from "@elements/ui/empty";
 import { Table, TableCell, TableHead } from "@elements/ui/table";
@@ -110,7 +110,7 @@ function scopeLine(user: CurrentUser): string {
             <h1>Requests</h1>
             <p>{scopeLine(user)}</p>
           </div>
-          <Button href="/requests/new" variant="primary">New request</Button>
+          <ButtonLink href="/requests/new" variant="primary">New request</ButtonLink>
         </div>
 
         <div e:if={user.role !== "employee"} class={["requests-top", !view.page.budget && "is-single"]}>

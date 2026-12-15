@@ -147,7 +147,7 @@ function route(user: CurrentUser, departments: Department[], view: View): RouteS
 
                 <Field label="Amount (USD)" error={fieldError(view.errors, "amount")} required>
                   <InputGroup class="amount-input">
-                    <Input value={view.form.amount} placeholder="1,250.00" attrs={{ inputmode: "decimal" }} />
+                    <Input value={view.form.amount} placeholder="1,250.00" inputmode="decimal" />
                     <InputGroupAddon><InputGroupText>$</InputGroupText></InputGroupAddon>
                   </InputGroup>
                 </Field>
@@ -174,7 +174,7 @@ function route(user: CurrentUser, departments: Department[], view: View): RouteS
               </Field>
 
               <Field label="Quote" description={quoteHint(view.form)} error={fieldError(view.errors, "quote")}>
-                <Input type="file" files={view.form.quote} attrs={{ accept: ".pdf,.png,.jpg,.jpeg,.webp,.txt" }} />
+                <Input type="file" files={view.form.quote} accept=".pdf,.png,.jpg,.jpeg,.webp,.txt" />
               </Field>
             </CardContent>
             <CardFooter>

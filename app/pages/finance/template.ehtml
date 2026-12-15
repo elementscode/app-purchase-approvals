@@ -1,6 +1,6 @@
 import "./style.css";
 import type { Listener } from "@elements/app";
-import { Button } from "@elements/ui/button";
+import { ButtonLink } from "@elements/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@elements/ui/card";
 import type { ChartConfig } from "@elements/ui/chart";
 import { BarChart } from "@elements/ui/chart-bar";
@@ -218,7 +218,7 @@ function budgetNote(row: DepartmentBar): string {
             <h1>Finance</h1>
             <p>Spend across every department for {view.page.summary.quarter}. Updates as requests are decided.</p>
           </div>
-          <Button href={exportUrl(view.filters)} attrs={{ download: true }}>Export CSV</Button>
+          <ButtonLink href={exportUrl(view.filters)} download="">Export CSV</ButtonLink>
         </div>
 
         <div class="tiles">
@@ -287,10 +287,10 @@ function budgetNote(row: DepartmentBar): string {
           </CardHeader>
 
           <div class="filters cluster">
-            <Input type="search" class="grow" value={view.filters.search} placeholder="Search item, vendor, person" attrs={{ "aria-label": "Search" }} />
-            <NativeSelect value={view.filters.status} options={[{ value: "", label: "Any status" }, ...STATUS_OPTIONS]} attrs={{ "aria-label": "Status" }} />
-            <NativeSelect value={view.filters.department} class="is-department" options={[{ value: "", label: "All departments" }, ...departments.map((d) => ({ value: d.id, label: d.name }))]} attrs={{ "aria-label": "Department" }} />
-            <NativeSelect value={view.filters.range} options={PERIOD_OPTIONS} attrs={{ "aria-label": "Period" }} />
+            <Input type="search" class="grow" value={view.filters.search} placeholder="Search item, vendor, person" aria-label="Search" />
+            <NativeSelect value={view.filters.status} options={[{ value: "", label: "Any status" }, ...STATUS_OPTIONS]} aria-label="Status" />
+            <NativeSelect value={view.filters.department} class="is-department" options={[{ value: "", label: "All departments" }, ...departments.map((d) => ({ value: d.id, label: d.name }))]} aria-label="Department" />
+            <NativeSelect value={view.filters.range} options={PERIOD_OPTIONS} aria-label="Period" />
           </div>
 
           <DataTable data={filtered(view)}
