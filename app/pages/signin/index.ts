@@ -16,7 +16,7 @@ export default function route(req: Request, res: Response) {
       d.name as departmentName
     from users u
     left join departments d on d.id = u.departmentId
-    where u.email like '%@spendwick.example'
+    where u.email like '%@example.com'
     order by
       case u.role when 'finance' then 0 when 'head' then 1 else 2 end,
       d.name,

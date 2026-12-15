@@ -17,7 +17,7 @@ export interface DemoAccount {
   departmentName: string | null;
 }
 
-export const DEMO_PASSWORD = "spendwick";
+export const DEMO_PASSWORD = "demo";
 
 interface SigninForm {
   email: string;

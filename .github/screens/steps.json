@@ -1,7 +1,6 @@
 {
-  "base": "http://localhost:4149",
-  "out": "/Users/cmather/elements/projects/demos/_shots/purchase-approvals",
-  "debugPort": 9449,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
     {
       "goto": "/signin"
@@ -11,11 +10,11 @@
     },
     {
       "type": "input[name=email]",
-      "text": "fiona@spendwick.example"
+      "text": "fiona@example.com"
     },
     {
       "type": "input[name=password]",
-      "text": "spendwick"
+      "text": "demo"
     },
     {
       "click": "button[type=submit]"
@@ -33,7 +32,7 @@
       "shot": "requests"
     },
     {
-      "goto": "/requests/01a2778c-76a8-7bb9-a50f-c3f37c83f37a"
+      "goto": "/requests/01a277d6-dcb7-70d0-885e-84eb91178a79"
     },
     {
       "wait": 1500
@@ -51,7 +50,7 @@
       "shot": "finance"
     },
     {
-      "goto": "/requests/01a2778c-76a6-7020-b868-9b71703835d3"
+      "goto": "/requests/01a277d6-dcb2-7f5f-bdd7-c23f11d6a232"
     },
     {
       "wait": 1500

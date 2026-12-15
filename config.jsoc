@@ -49,7 +49,7 @@
 
   email: {
     live: env<boolean>("EMAIL_LIVE", false),
-    from: "Purchase Approvals <approvals@spendwick.example>",
+    from: "Purchase Approvals <approvals@example.com>",
     host: env("SMTP_HOST"),
     port: env<number>("SMTP_PORT", 587),
     user: env("SMTP_USER"),
