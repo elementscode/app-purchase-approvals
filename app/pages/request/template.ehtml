@@ -1,6 +1,6 @@
 import "./style.css";
 import { Alert, AlertDescription, AlertTitle } from "@elements/ui/alert";
-import { Button } from "@elements/ui/button";
+import { Button, ButtonLink } from "@elements/ui/button";
 import { Card, CardContent, CardFooter } from "@elements/ui/card";
 import { Field } from "@elements/ui/field";
 import { Input } from "@elements/ui/input";
@@ -253,7 +253,7 @@ function stepState(a: Approval): string {
                 <p>Nobody else can see it yet. Submit it to send it to {view.detail.approvals[0]?.status === "skipped" ? "finance" : view.detail.approvals[0]?.approverName ?? "the department head"}.</p>
                 <div class="cluster is-sm">
                   <Button variant="primary" disabled={waiting(view, "submit")} loading={view.busy === "submit"} onclick={() => onSubmit(view)}>Submit for approval</Button>
-                  <Button variant="ghost" href={`/requests/${view.detail.id}/edit`}>Edit draft</Button>
+                  <ButtonLink variant="ghost" href={`/requests/${view.detail.id}/edit`}>Edit draft</ButtonLink>
                 </div>
               </AlertDescription>
             </Alert>

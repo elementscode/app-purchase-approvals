@@ -78,14 +78,14 @@ function groups(accounts: DemoAccount[]) {
                    type="email"
                    value={form.email}
                    placeholder="you@company.com"
-                   attrs={{ autocomplete: "email", autocapitalize: "none", spellcheck: "false" }} />
+                   autocomplete="email" autocapitalize="none" spellcheck="false" />
           </Field>
 
           <Field label="Password" required>
             <Input name="password"
                    type="password"
                    value={form.password}
-                   attrs={{ autocomplete: "current-password" }} />
+                   autocomplete="current-password" />
           </Field>
 
           <Button type="submit" variant="primary" block>Sign in</Button>

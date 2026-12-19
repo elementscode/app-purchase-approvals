@@ -1,10 +1,10 @@
 import "./style.css";
 import type { Listener } from "@elements/app";
-import { Button } from "@elements/ui/button";
+import { ButtonLink } from "@elements/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@elements/ui/card";
 import type { ChartConfig } from "@elements/ui/chart";
 import { BarChart } from "@elements/ui/chart-bar";
-import { DataTable, DataTableColumn } from "@elements/ui/data-table";
+import { DataGrid, dataTable, Column } from "@elements/ui/data-grid";
 import { Input } from "@elements/ui/input";
 import { NativeSelect } from "@elements/ui/native-select";
 import favicon from "#app/shared/assets/favicons/favicon.svg";
@@ -59,20 +59,20 @@ const CATEGORY_CHART: ChartConfig = {
   pending: { label: "Pending", color: "color-mix(in oklab, var(--accent) 35%, var(--bg-muted))" },
 };
 
-const COLUMNS: DataTableColumn[] = [
+const COLUMNS: Column<RequestRow>[] = [
   {
     id: "number",
     header: "#",
-    value: (row) => requestNumber((row as RequestRow).number),
-    cell: (row) => ({ text: requestNumber((row as RequestRow).number), mono: true, muted: true }),
+    value: (row) => requestNumber(row.number),
+    cell: (row) => ({ text: requestNumber(row.number), mono: true, muted: true }),
   },
   {
     id: "item",
     header: "Item",
     rowHeader: true,
     wrap: true,
-    value: (row) => (row as RequestRow).item,
-    cell: (row) => itemCell(row as RequestRow),
+    value: (row) => row.item,
+    cell: itemCell,
   },
   { key: "requesterName", header: "Requested by" },
   { key: "category", header: "Category" },
@@ -80,20 +80,20 @@ const COLUMNS: DataTableColumn[] = [
     id: "amount",
     header: "Amount",
     align: "end",
-    value: (row) => (row as RequestRow).amountCents,
-    cell: (row) => money((row as RequestRow).amountCents),
+    value: (row) => row.amountCents,
+    cell: (row) => money(row.amountCents),
   },
   {
     id: "status",
     header: "Status",
-    value: (row) => statusLabel((row as RequestRow).status),
-    cell: (row) => statusCell(row as RequestRow),
+    value: (row) => statusLabel(row.status),
+    cell: statusCell,
   },
   {
     id: "submitted",
     header: "Submitted",
-    value: (row) => (row as RequestRow).submittedAt,
-    cell: (row) => ({ text: submittedText(row as RequestRow), muted: true }),
+    value: (row) => row.submittedAt,
+    cell: (row) => ({ text: submittedText(row), muted: true }),
   },
 ];
 
@@ -218,7 +218,7 @@ function budgetNote(row: DepartmentBar): string {
             <h1>Finance</h1>
             <p>Spend across every department for {view.page.summary.quarter}. Updates as requests are decided.</p>
           </div>
-          <Button href={exportUrl(view.filters)} attrs={{ download: true }}>Export CSV</Button>
+          <ButtonLink href={exportUrl(view.filters)} download="">Export CSV</ButtonLink>
         </div>
 
         <div class="tiles">
@@ -287,27 +287,25 @@ function budgetNote(row: DepartmentBar): string {
           </CardHeader>
 
           <div class="filters cluster">
-            <Input type="search" class="grow" value={view.filters.search} placeholder="Search item, vendor, person" attrs={{ "aria-label": "Search" }} />
-            <NativeSelect value={view.filters.status} options={[{ value: "", label: "Any status" }, ...STATUS_OPTIONS]} attrs={{ "aria-label": "Status" }} />
-            <NativeSelect value={view.filters.department} class="is-department" options={[{ value: "", label: "All departments" }, ...departments.map((d) => ({ value: d.id, label: d.name }))]} attrs={{ "aria-label": "Department" }} />
-            <NativeSelect value={view.filters.range} options={PERIOD_OPTIONS} attrs={{ "aria-label": "Period" }} />
+            <Input type="search" class="grow" value={view.filters.search} placeholder="Search item, vendor, person" aria-label="Search" />
+            <NativeSelect value={view.filters.status} options={[{ value: "", label: "Any status" }, ...STATUS_OPTIONS]} aria-label="Status" />
+            <NativeSelect value={view.filters.department} class="is-department" options={[{ value: "", label: "All departments" }, ...departments.map((d) => ({ value: d.id, label: d.name }))]} aria-label="Department" />
+            <NativeSelect value={view.filters.range} options={PERIOD_OPTIONS} aria-label="Period" />
           </div>
 
-          <DataTable data={filtered(view)}
-                     columns={COLUMNS}
-                     label="All requests"
-                     rowId={(row) => (row as RequestRow).id}
-                     hidden={view.phone ? PHONE_HIDDEN : []}
-                     emptyText="No requests match these filters."
-                     toolbar={false}
-                     footer={false}
-                     pagination={false}
-                     sortable={false}
-                     columnMenu={false}
-                     resizable={false}
-                     reorderable={false}
-                     oninsert={() => release = watchPhone(view)}
-                     onremove={() => release()} />
+          <DataGrid label="All requests"
+                    table={dataTable(filtered(view), { columns: COLUMNS })}
+                    hidden={view.phone ? PHONE_HIDDEN : []}
+                    emptyText="No requests match these filters."
+                    toolbar={false}
+                    footer={false}
+                    pagination={false}
+                    sortable={false}
+                    columnMenu={false}
+                    resizable={false}
+                    reorderable={false}
+                    oninsert={() => release = watchPhone(view)}
+                    onremove={() => release()} />
 
           <div class="table-foot row">
             <span>{filtered(view).length} requests</span>

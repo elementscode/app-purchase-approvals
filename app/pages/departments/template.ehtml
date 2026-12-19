@@ -89,7 +89,7 @@ function onSave(view: View, editor: Editor) {
     </Field>
 
     <Field label="Quarterly budget ($)" error={editor.errors.budget?.[0] ?? ""} required>
-      <Input value={editor.form.budget} attrs={{ inputmode: "decimal" }} />
+      <Input value={editor.form.budget} inputmode="decimal" />
     </Field>
 
     <Field label="Department head" class="is-full">
